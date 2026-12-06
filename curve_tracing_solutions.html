@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curve Tracing – Question-wise Solutions</title>
+<style>
+:root{--ink:#20283a;--muted:#647087;--accent:#5366c9;--line:#e2e6ef;--paper:#ffffff;--bg:#f4f6fb;--soft:#eef1ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#28345e,#596bc4);color:white;padding:42px 22px}
+header .wrap,main{max-width:980px;margin:auto}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:0 0 10px}
+header p{margin:0;color:#e6eaff}
+main{padding:24px 16px 60px}
+nav{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 24px}
+nav a{background:white;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--accent);text-decoration:none;font-size:.9rem}
+.intro,.question{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 16px #25335a0a}
+h2{font-size:1.35rem;margin:0 0 8px;color:#303d79}
+h3{font-size:1.02rem;margin:20px 0 5px;color:#38477f}
+p{margin:7px 0}
+.eq{background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;margin:12px 0;border-radius:7px;font-family:Georgia,serif;font-size:1.08rem;overflow-wrap:anywhere}
+.step{padding:11px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step strong{color:#34427c}
+.result{background:#f0f7f3;border-left:4px solid #3c9870;padding:11px 14px;border-radius:7px;margin-top:12px}
+.small{color:var(--muted);font-size:.93rem}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.93rem}
+th,td{padding:9px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f0f2fa}
+.tag{display:inline-block;background:#eef1ff;color:#4455ad;padding:3px 9px;border-radius:999px;font-size:.8rem;margin:3px 4px 3px 0}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media print{body{background:white}.question,.intro{box-shadow:none;break-inside:avoid}nav{display:none}header{background:#35447e!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Curve Tracing</h1>
+<p>Question-wise, step-by-step solutions · Engineering Mathematics</p>
+</div></header>
+<main>
+<nav>
+<a href="#q1">Image 2 · Q1</a><a href="#q2">Image 2 · Q2</a><a href="#q3">Image 2 · Q3</a><a href="#q4">Image 2 · Q4</a><a href="#qc">Image 3 · C</a><a href="#qd">Image 3 · D</a><a href="#summary">Summary</a>
+</nav>
+<section class="intro">
+<h2>How to trace each curve</h2>
+<p>For every equation, check these properties in order:</p>
+<ol>
+<li><b>Symmetry:</b> replace y by −y (x-axis), x by −x (y-axis), both by their negatives (origin), or interchange x and y (line y = x).</li>
+<li><b>Axis intersections:</b> put y = 0 for the x-axis and x = 0 for the y-axis.</li>
+<li><b>Origin:</b> substitute x = 0 and y = 0.</li>
+<li><b>Asymptotes:</b> investigate horizontal, vertical and oblique asymptotes. The highest-power coefficient shortcut is a candidate test; verify the limiting behaviour.</li>
+<li><b>Tangent at origin:</b> retain only the lowest-degree terms and set them equal to zero.</li>
+<li><b>Node or cusp:</b> two distinct real tangents indicate a node; a repeated tangent may indicate a cusp, so check the local shape.</li>
+<li><b>Region:</b> if y² = g(x), require g(x) ≥ 0.</li>
+</ol>
+<p class="small">Throughout, assume a &gt; 0. Image 3(A) and (B) repeat Image 2(Q1) and (Q2), respectively.</p>
+</section>
+
+<section class="question" id="q1">
+<h2>Image 2 · Question 1</h2>
+<div class="eq">y²(2a − x) = x³</div>
+<div class="step"><strong>1. Symmetry</strong><p>Replacing y by −y leaves the equation unchanged. It is symmetric about the x-axis. Replacing x by −x, or both x and y by their negatives, changes the equation. Interchanging x and y also changes it.</p></div>
+<div class="step"><strong>2. Intersections with the axes</strong><p>x-axis: put y = 0: x³ = 0, so x = 0.</p><p>y-axis: put x = 0: 2ay² = 0, so y = 0.</p><p>Both axes meet the curve at (0, 0).</p></div>
+<div class="step"><strong>3. Passing through origin</strong><p>At (0, 0), the equation becomes 0 = 0. Hence, it passes through the origin.</p></div>
+<div class="step"><strong>4. Asymptotes</strong><p>Rewrite as x³ + xy² − 2ay² = 0. The coefficient of the highest power x³ is 1, so there is no horizontal asymptote by this test.</p><p>As a quadratic in y: (2a − x)y² − x³ = 0. Setting the coefficient of y² to zero gives x = 2a. Indeed, as x approaches 2a from below, y² tends to infinity. Thus the vertical asymptote is:</p><div class="eq">x = 2a</div></div>
+<div class="step"><strong>5. Tangent at origin</strong><p>Bring all terms to one side: 2ay² − xy² − x³ = 0. The lowest-degree term is 2ay².</p><div class="eq">2ay² = 0  ⇒  y = 0</div><p>The tangent is the x-axis.</p></div>
+<div class="step"><strong>6. Node or cusp</strong><p>The tangent is repeated (y = 0). Locally, y² ≈ x³/(2a), which has a cusp-shaped branch for x ≥ 0. Therefore, the origin is a cusp.</p></div>
+<div class="step"><strong>7. Region of existence</strong><p>y² = x³/(2a − x) ≥ 0. For a &gt; 0, this requires:</p><div class="eq">0 ≤ x &lt; 2a</div><p>The curve has two reflected branches above and below the x-axis.</p></div>
+<div class="result"><b>Answer:</b> x-axis symmetry; intercept (0,0); vertical asymptote x = 2a; tangent y = 0; cusp at origin; 0 ≤ x &lt; 2a.</div>
+</section>
+
+<section class="question" id="q2">
+<h2>Image 2 · Question 2</h2>
+<div class="eq">y²(a − x) = x²(a + x)</div>
+<div class="step"><strong>1. Symmetry</strong><p>Replacing y by −y leaves the equation unchanged, so it is symmetric about the x-axis. It is not symmetric about the y-axis, origin or line y = x.</p></div>
+<div class="step"><strong>2. Intersections with the axes</strong><p>x-axis: put y = 0: x²(a + x) = 0, giving x = 0 or x = −a. Points: (0,0), (−a,0).</p><p>y-axis: put x = 0: ay² = 0, giving y = 0. Point: (0,0).</p></div>
+<div class="step"><strong>3. Passing through origin</strong><p>At (0,0), both sides are zero. Hence, the curve passes through the origin.</p></div>
+<div class="step"><strong>4. Asymptotes</strong><p>Expand and rearrange: ay² − xy² − ax² − x³ = 0. The coefficient of x³ is −1, so there is no horizontal asymptote by the coefficient test.</p><p>As a quadratic in y: (a − x)y² − x²(a + x) = 0. Set the coefficient of y² to zero:</p><div class="eq">a − x = 0  ⇒  x = a</div><p>As x approaches a from below, y² tends to infinity, confirming the vertical asymptote x = a.</p></div>
+<div class="step"><strong>5. Tangent at origin</strong><p>From ay² − xy² − ax² − x³ = 0, the lowest-degree terms are ay² − ax².</p><div class="eq">a(y² − x²) = 0  ⇒  (y − x)(y + x) = 0</div><div class="eq">Tangents: y = x and y = −x</div></div>
+<div class="step"><strong>6. Node or cusp</strong><p>The two tangents are real and distinct. Therefore, the origin is a node.</p></div>
+<div class="step"><strong>7. Region of existence</strong><p>y² = x²(a + x)/(a − x) ≥ 0. Since x² ≥ 0, the allowed interval is:</p><div class="eq">−a ≤ x &lt; a</div><p>The endpoint x = −a gives y = 0; x = a is excluded.</p></div>
+<div class="result"><b>Answer:</b> x-axis symmetry; intercepts (0,0), (−a,0); vertical asymptote x = a; tangents y = ±x; node at origin; −a ≤ x &lt; a.</div>
+</section>
+
+<section class="question" id="q3">
+<h2>Image 2 · Question 3</h2>
+<div class="eq">a²y² = x²(a² − x²)</div>
+<div class="step"><strong>1. Symmetry</strong><p>Replacing y by −y or x by −x leaves the equation unchanged. It is symmetric about both coordinate axes and therefore also about the origin. It is not generally symmetric about y = x.</p></div>
+<div class="step"><strong>2. Intersections with the axes</strong><p>x-axis: put y = 0: x²(a² − x²) = 0, so x = 0 or x = ±a. Points: (0,0), (a,0), (−a,0).</p><p>y-axis: put x = 0: a²y² = 0, so y = 0. Point: (0,0).</p></div>
+<div class="step"><strong>3. Passing through origin</strong><p>At (0,0), the equation is satisfied. Hence, it passes through the origin.</p></div>
+<div class="step"><strong>4. Asymptotes</strong><p>Rearrange: a²y² − a²x² + x⁴ = 0. The coefficient of x⁴ is 1, so no horizontal asymptote. As a quadratic in y, the coefficient of y² is a², which cannot vanish for a &gt; 0. There is no vertical asymptote. The curve is bounded, so it has no oblique asymptote.</p></div>
+<div class="step"><strong>5. Tangent at origin</strong><p>The lowest-degree terms are a²y² − a²x².</p><div class="eq">a²(y² − x²) = 0  ⇒  y = x or y = −x</div></div>
+<div class="step"><strong>6. Node or cusp</strong><p>The two tangents are real and distinct. Therefore, the origin is a node.</p></div>
+<div class="step"><strong>7. Region of existence</strong><p>y² = x²(a² − x²)/a² ≥ 0. Since x² ≥ 0:</p><div class="eq">a² − x² ≥ 0  ⇒  −a ≤ x ≤ a</div><p>The curve is bounded and forms two closed lobes, one on either side of the y-axis, meeting at the origin.</p></div>
+<div class="result"><b>Answer:</b> Symmetric about both axes and origin; intercepts (0,0), (±a,0); no asymptotes; tangents y = ±x; node at origin; −a ≤ x ≤ a.</div>
+</section>
+
+<section class="question" id="q4">
+<h2>Image 2 · Question 4 — Folium of Descartes</h2>
+<div class="eq">x³ + y³ = 3axy</div>
+<div class="step"><strong>1. Symmetry</strong><p>Interchanging x and y leaves the equation unchanged. Hence, it is symmetric about the line y = x. It is not symmetric about either coordinate axis or the origin.</p></div>
+<div class="step"><strong>2. Intersections with the axes</strong><p>Put y = 0: x³ = 0, so x = 0. Put x = 0: y³ = 0, so y = 0. Both axes intersect the curve only at (0,0).</p></div>
+<div class="step"><strong>3. Passing through origin</strong><p>At (0,0), the equation becomes 0 = 0. Hence, it passes through the origin.</p></div>
+<div class="step"><strong>4. Asymptotes</strong><p>There are no horizontal or vertical asymptotes. For the oblique asymptote, assume y = mx + c and substitute:</p><div class="eq">(1 + m³)x³ + (3m²c − 3am)x² + (3mc² − 3ac)x + c³ = 0</div><p>Equating the coefficient of x³ to zero:</p><div class="eq">1 + m³ = 0  ⇒  m = −1</div><p>Equating the coefficient of x² to zero:</p><div class="eq">3m²c − 3am = 0  ⇒  c = −a</div><p>Therefore, the oblique asymptote is:</p><div class="eq">y = −x − a  ⇔  x + y + a = 0</div></div>
+<div class="step"><strong>5. Tangent at origin</strong><p>Write x³ + y³ − 3axy = 0. The lowest-degree term is −3axy.</p><div class="eq">−3axy = 0  ⇒  xy = 0</div><div class="eq">Tangents: x = 0 and y = 0</div></div>
+<div class="step"><strong>6. Node or cusp</strong><p>The tangents x = 0 and y = 0 are real and distinct. Therefore, the origin is a node.</p></div>
+<div class="step"><strong>7. Region of existence</strong><p>For every real x, the equation is a cubic equation in y. A real cubic has at least one real root. Thus, there is no restriction to a finite x-interval; the curve has a real point for every real x.</p></div>
+<div class="result"><b>Answer:</b> Symmetric about y = x; only axis intercept (0,0); oblique asymptote x + y + a = 0; tangents x = 0 and y = 0; node at origin. This curve has a loop in the first quadrant.</div>
+</section>
+
+<section class="question" id="qc">
+<h2>Image 3 · Question C</h2>
+<div class="eq">ay² = x²(a − x)</div>
+<div class="step"><strong>1. Symmetry</strong><p>Replacing y by −y leaves the equation unchanged. It is symmetric about the x-axis only.</p></div>
+<div class="step"><strong>2. Intersections with the axes</strong><p>x-axis: put y = 0: x²(a − x) = 0, so x = 0 or x = a. Points: (0,0), (a,0).</p><p>y-axis: put x = 0: ay² = 0, so y = 0. Point: (0,0).</p></div>
+<div class="step"><strong>3. Passing through origin</strong><p>At (0,0), the equation is satisfied. Hence, it passes through the origin.</p></div>
+<div class="step"><strong>4. Asymptotes</strong><p>Rearrange: ay² − ax² + x³ = 0. The coefficient of x³ is 1, so there is no horizontal asymptote by the coefficient test. The coefficient of y² is a, a nonzero constant, so there is no vertical asymptote. There is no oblique asymptote.</p></div>
+<div class="step"><strong>5. Tangent at origin</strong><p>The lowest-degree terms are ay² − ax².</p><div class="eq">a(y² − x²) = 0  ⇒  y = x or y = −x</div></div>
+<div class="step"><strong>6. Node or cusp</strong><p>The two tangents are real and distinct. Therefore, the origin is a node.</p></div>
+<div class="step"><strong>7. Region of existence</strong><p>y² = x²(a − x)/a ≥ 0. Since a &gt; 0 and x² ≥ 0:</p><div class="eq">a − x ≥ 0  ⇒  x ≤ a</div><p>The curve extends indefinitely to the left and meets the x-axis at x = 0 and x = a.</p></div>
+<div class="result"><b>Answer:</b> x-axis symmetry; intercepts (0,0), (a,0); no asymptotes; tangents y = ±x; node at origin; x ≤ a.</div>
+</section>
+
+<section class="question" id="qd">
+<h2>Image 3 · Question D</h2>
+<div class="eq">y²(a² + x²) = x²(a² − x²)</div>
+<div class="step"><strong>1. Symmetry</strong><p>Replacing y by −y and x by −x leaves the equation unchanged. It is symmetric about both coordinate axes and the origin. It is not generally symmetric about y = x.</p></div>
+<div class="step"><strong>2. Intersections with the axes</strong><p>x-axis: put y = 0: x²(a² − x²) = 0, giving x = 0 or x = ±a. Points: (0,0), (a,0), (−a,0).</p><p>y-axis: put x = 0: a²y² = 0, giving y = 0. Point: (0,0).</p></div>
+<div class="step"><strong>3. Passing through origin</strong><p>At (0,0), the equation is satisfied. Hence, it passes through the origin.</p></div>
+<div class="step"><strong>4. Asymptotes</strong><p>Expand and rearrange: a²y² + x²y² − a²x² + x⁴ = 0. The coefficient of x⁴ is 1, so there is no horizontal asymptote by the coefficient test. As a quadratic in y, the coefficient of y² is a² + x², which is always positive for real x. There is no vertical asymptote. The curve is bounded, so there is no oblique asymptote.</p></div>
+<div class="step"><strong>5. Tangent at origin</strong><p>The lowest-degree terms are a²y² − a²x².</p><div class="eq">a²(y² − x²) = 0  ⇒  y = x or y = −x</div></div>
+<div class="step"><strong>6. Node or cusp</strong><p>The tangents are real and distinct. Therefore, the origin is a node.</p></div>
+<div class="step"><strong>7. Region of existence</strong><p>Rearrange:</p><div class="eq">y² = x²(a² − x²)/(a² + x²)</div><p>The denominator a² + x² is always positive. Since x² ≥ 0, require a² − x² ≥ 0:</p><div class="eq">−a ≤ x ≤ a</div><p>The curve forms two bounded lobes, one on each side of the y-axis, meeting at the origin.</p></div>
+<div class="result"><b>Answer:</b> Symmetric about both axes and origin; intercepts (0,0), (±a,0); no asymptotes; tangents y = ±x; node at origin; −a ≤ x ≤ a.</div>
+</section>
+
+<section class="question" id="summary">
+<h2>Quick revision summary</h2>
+<table>
+<thead><tr><th>Question</th><th>Symmetry</th><th>Asymptote</th><th>Tangent(s) at origin</th><th>Origin</th><th>Region of x</th></tr></thead>
+<tbody>
+<tr><td>Image 2 · Q1</td><td>x-axis</td><td>x = 2a</td><td>y = 0</td><td>Cusp</td><td>0 ≤ x &lt; 2a</td></tr>
+<tr><td>Image 2 · Q2</td><td>x-axis</td><td>x = a</td><td>y = ±x</td><td>Node</td><td>−a ≤ x &lt; a</td></tr>
+<tr><td>Image 2 · Q3</td><td>Both axes, origin</td><td>None</td><td>y = ±x</td><td>Node</td><td>−a ≤ x ≤ a</td></tr>
+<tr><td>Image 2 · Q4</td><td>y = x</td><td>x + y + a = 0</td><td>x = 0, y = 0</td><td>Node</td><td>All real x</td></tr>
+<tr><td>Image 3 · C</td><td>x-axis</td><td>None</td><td>y = ±x</td><td>Node</td><td>x ≤ a</td></tr>
+<tr><td>Image 3 · D</td><td>Both axes, origin</td><td>None</td><td>y = ±x</td><td>Node</td><td>−a ≤ x ≤ a</td></tr>
+</tbody>
+</table>
+<p class="small"><b>Reminder:</b> Image 3(A) is the same as Image 2(Q1), and Image 3(B) is the same as Image 2(Q2).</p>
+</section>
+<footer>Curve Tracing · Question-wise study notes</footer>
+</main>
+</body>
+</html>
